@@ -1348,6 +1348,138 @@ h1 {
   color: #fff;
 }
 
+/* Apply page */
+.apply-no-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.apply-no-list li {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 79, 135, 0.5);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 79, 135, 0.16);
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.apply-intro-copy p:last-child {
+  margin-bottom: 0;
+  color: #394150;
+  font-size: 16px;
+}
+
+.apply-intro-copy strong {
+  color: var(--blue);
+}
+
+.apply-companies {
+  margin-top: 24px;
+}
+
+.schedule-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: schedule;
+}
+
+.schedule-list li {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  counter-increment: schedule;
+}
+
+.schedule-list li::after {
+  content: counter(schedule, decimal-leading-zero);
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  color: rgba(17, 24, 39, 0.12);
+  font-size: 28px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.schedule-list li.is-key {
+  border-color: transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, var(--blue), var(--pink)) border-box;
+  border: 1.5px solid transparent;
+}
+
+.schedule-list time {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.schedule-list strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.schedule-list span {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.fee-grid .metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 132px;
+}
+
+.fee-grid .metric-card strong {
+  margin: 14px 0 0;
+  font-size: 26px;
+}
+
+.fee-grid .metric-card span {
+  font-size: 14px;
+}
+
+.apply-final {
+  align-items: stretch;
+}
+
+.apply-final .apply-panel h2 {
+  margin-bottom: 12px;
+}
+
+.apply-final .apply-panel p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.apply-final .actions {
+  margin: 22px 0 18px;
+}
+
+.apply-contact {
+  margin: 0;
+  font-size: 14px;
+}
+
+.apply-contact a {
+  text-decoration: underline;
+}
+
 .footer {
   padding: 42px 0;
   color: rgba(255, 255, 255, 0.72);
@@ -1424,6 +1556,7 @@ h1 {
   .section-head,
   .media-grid,
   .split { grid-template-columns: 1fr; }
+  .schedule-list { grid-template-columns: repeat(2, 1fr); }
 
   .program-row {
     gap: 12px;
@@ -1466,6 +1599,7 @@ h1 {
   .hero-strip,
   .grid.two,
   .program-metrics,
+  .schedule-list,
   .photo-grid { grid-template-columns: 1fr; }
   .section { padding: 62px 0; }
   .program-hero { padding: 58px 0 38px; }
@@ -1540,4 +1674,9 @@ h1 {
     -webkit-overflow-scrolling: touch;
   }
   .growth-overview-figure svg { width: 1100px; max-width: none; }
+}
+
+.apply-page h1,
+.apply-page h2 {
+  word-break: keep-all;
 }
